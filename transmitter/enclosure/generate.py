@@ -6,14 +6,22 @@ base rim and is held by friction on small crush ribs.
 Coordinates (assembled): X across, Y along (sensor end at Y=0, antenna end
 at Y=L), Z up from the base underside. All mm.
 """
+import os
 from pathlib import Path
 import cadquery as cq
 
-OUT = Path(__file__).parent / 'exports'
+# Select with ENCLOSURE_VERSION=v1|v2 (default v2). Only these values differ.
+VERSIONS = {
+    'v1': dict(CELL_T=10.5, FOAM=1.0, FLOOR=1.2, LID_T=1.2, TOP_CLEAR=0.5),  # roomier
+    'v2': dict(CELL_T=10.2, FOAM=0.5, FLOOR=1.0, LID_T=1.0, TOP_CLEAR=0.3),  # tight
+}
+VERSION = os.environ.get('ENCLOSURE_VERSION', 'v2')
+V = VERSIONS[VERSION]
+OUT = Path(__file__).parent / 'exports' / VERSION
 
 # --- Contents (measured / vendor worst case; change these first) ---------
-CELL_T, CELL_W, CELL_L = 10.2, 20.0, 52.0   # 102050: 10 nominal + 0.2 swell, 52 max incl. PCM
-FOAM = 0.5                                   # pad between cell and CC1101 module
+CELL_T, CELL_W, CELL_L = V['CELL_T'], 20.0, 52.0   # 102050: 10 nominal + swell, 52 max incl. PCM
+FOAM = V['FOAM']                                   # pad between cell and CC1101 module
 MOD_H = 5.3                                  # CC1101 module below carrier (vendor max)
 PCB_W, PCB_L, PCB_T = 17.78, 60.0, 1.6       # carrier
 TOP_H = 5.3                                  # Pro Mini on headers + parts above carrier
@@ -22,11 +30,11 @@ ANT_X = PCB_W / 2 + 1.0                      # antenna hole across carrier
 SENSOR_POCKET = 4.5                          # standing sensor breakout, up to ~20 x 20
 
 # --- Shell ---------------------------------------------------------------
-WALL, FLOOR, LID_T = 1.6, 1.0, 1.0
+WALL, FLOOR, LID_T = 1.6, V['FLOOR'], V['LID_T']
 R_OUT, R_IN = 3.0, 1.0
 SIDE_GAP = 3.5          # right of carrier: JST plug, battery and sensor wires
 PARTITION = 1.0
-TOP_CLEAR = 0.3
+TOP_CLEAR = V['TOP_CLEAR']
 
 # --- Friction fit --------------------------------------------------------
 RABBET_H = 3.0          # lid skirt overlap
@@ -152,7 +160,7 @@ def contents():
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     b, l = base(), lid()
     exports = {'base': b, 'lid': for_print(l),
                'fit_coupon_base': coupon_base(), 'fit_coupon_lid': for_print(coupon_lid())}
@@ -179,7 +187,7 @@ def main():
     cq.exporters.export(preview, str(OUT / 'preview.svg'), opt={
         'width': 1000, 'height': 640, 'projectionDir': (1.2, -1, 0.9),
         'showHidden': False, 'strokeWidth': 0.4, 'showAxes': False})
-    print(f'outer {W:.2f} x {L:.2f} x {H:.2f} mm, volume {W * L * H / 1000:.1f} cm3')
+    print(f'{VERSION}: outer {W:.2f} x {L:.2f} x {H:.2f} mm, volume {W * L * H / 1000:.1f} cm3')
 
 
 if __name__ == '__main__':

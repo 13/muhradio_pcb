@@ -1,29 +1,38 @@
 # Compact transmitter housing (friction fit)
 
-**24.8 × 69.6 × 25.2 mm** (≈44 cm³) for the 17.78 × 60 mm CC1101 or LoRa
+Two versions from the same generator, for the 17.78 × 60 mm CC1101 or LoRa
 carrier stacked over a 102050 1000 mAh LiPo, with a small vented sensor
 pocket. No screws, latches or magnets: a cap lid presses over a rabbet on
 the base rim and is held by friction on six crush ribs.
 
-![Preview](exports/preview.png)
+| | Outer (mm) | Volume | Cell swell | Foam | Floor / lid | Gap over Pro Mini |
+|---|---|---|---|---|---|---|
+| [**v1**](exports/v1/) roomier | 24.8 × 69.6 × 26.6 | 46 cm³ | 0.5 | 1.0 | 1.2 / 1.2 | 0.5 |
+| [**v2**](exports/v2/) tight | 24.8 × 69.6 × 25.2 | 44 cm³ | 0.2 | 0.5 | 1.0 / 1.0 | 0.3 |
+
+Start with v2; fall back to v1 if your cell, foam or Pro Mini parts are
+thicker than assumed. Everything else (walls, fit, sensor pocket, antenna)
+is identical.
+
+![v2 preview](exports/v2/preview.png)
 
 ## Print
 
-| File | Notes |
+| File (in `exports/v1/` or `exports/v2/`) | Notes |
 |---|---|
-| [base.stl](exports/base.stl) | floor down |
-| [lid.stl](exports/lid.stl) | top face down |
-| [fit_coupon_base.stl](exports/fit_coupon_base.stl) + [fit_coupon_lid.stl](exports/fit_coupon_lid.stl) | print first: the top 5 mm of the base and a lid ring, to tune the fit |
+| [base.stl](exports/v2/base.stl) | floor down |
+| [lid.stl](exports/v2/lid.stl) | top face down |
+| [fit_coupon_base.stl](exports/v2/fit_coupon_base.stl) + [fit_coupon_lid.stl](exports/v2/fit_coupon_lid.stl) | print first: the top 5 mm of the base and a lid ring, to tune the fit |
 
 PETG or PLA, 0.2 mm layers, 0.4 mm nozzle, walls 1.6 mm (4 perimeters). No
-supports. STEP files: [base](exports/base.step), [lid](exports/lid.step),
-[assembly with content envelopes](exports/assembly.step).
+supports. STEP files: [base](exports/v2/base.step), [lid](exports/v2/lid.step),
+[assembly with content envelopes](exports/v2/assembly.step).
 
 **Fit:** skirt-to-rabbet clearance `FIT_CLEAR` = 0.10 mm, ribs protrude
 `RIB_PROTRUDE` = 0.25 mm, so 0.15 mm interference. Press the coupon together:
 too loose → raise `RIB_PROTRUDE`; too tight → lower it. Regenerate.
 
-## Layout (bottom to top)
+## Layout (bottom to top, v2)
 
 | Z (mm) | Item | Assumed size |
 |---|---|---|
@@ -35,7 +44,7 @@ too loose → raise `RIB_PROTRUDE`; too tight → lower it. Regenerate.
 | 18.6–23.9 | Pro Mini on headers | 5.3 (2.5 spacer + 0.8 PCB + 2 parts) |
 | 24.2–25.2 | lid (0.3 above Pro Mini) | |
 
-These are the parameters at the top of `generate.py`. **Measure your module
+These are the parameters at the top of `generate.py`; per-version values live in `VERSIONS`. **Measure your module
 height and cell length** and update `MOD_H`, `CELL_T`, `CELL_L`, `TOP_H`;
 the box shrinks with them (e.g. a 3.5 mm module saves 1.8 mm height).
 
@@ -72,11 +81,13 @@ Put a fingernail in the notch under the lid edge at the sensor end and lift.
 ```sh
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python cadquery==2.8.0 trimesh==5.2.0
-.venv/bin/python generate.py
-.venv/bin/python validate.py
+for v in v1 v2; do
+  ENCLOSURE_VERSION=$v .venv/bin/python generate.py
+  ENCLOSURE_VERSION=$v .venv/bin/python validate.py
+done
 ```
 
 `validate.py` checks single valid solids, watertight meshes on the bed, zero
 collisions between base, lid and every content envelope, and that the crush
-ribs engage the lid ([validation.json](exports/validation.json)). Envelopes
+ribs engage the lid ([validation.json](exports/v2/validation.json)). Envelopes
 are assumptions, not measurements; check real parts before trusting the fit.

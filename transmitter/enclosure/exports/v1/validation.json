@@ -1,0 +1,62 @@
+{
+  "outer_mm": [
+    24.78,
+    69.6,
+    26.6
+  ],
+  "intersections_mm3": {
+    "base/lid": 0,
+    "base/cell": 0,
+    "base/foam": 0,
+    "base/cc1101": 0,
+    "base/carrier": 0,
+    "base/pro_mini": 0,
+    "base/jst_plug": 0,
+    "base/sensor": 0,
+    "lid/cell": 0,
+    "lid/foam": 0,
+    "lid/cc1101": 0,
+    "lid/carrier": 0,
+    "lid/pro_mini": 0,
+    "lid/jst_plug": 0,
+    "lid/sensor": 0
+  },
+  "mesh_checks": {
+    "base.stl": {
+      "watertight_positive_volume": true,
+      "size_mm": [
+        24.78,
+        69.6,
+        25.4
+      ]
+    },
+    "fit_coupon_base.stl": {
+      "watertight_positive_volume": true,
+      "size_mm": [
+        24.78,
+        69.25,
+        5.0
+      ]
+    },
+    "fit_coupon_lid.stl": {
+      "watertight_positive_volume": true,
+      "size_mm": [
+        24.78,
+        69.6,
+        4.2
+      ]
+    },
+    "lid.stl": {
+      "watertight_positive_volume": true,
+      "size_mm": [
+        24.78,
+        69.6,
+        6.7
+      ]
+    }
+  },
+  "fit": {
+    "crush_rib_interference_mm": 0.15,
+    "crush_rib_overlap_mm3": 2.619444
+  }
+}
