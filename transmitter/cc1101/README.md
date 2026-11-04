@@ -22,6 +22,7 @@ assembly notes.
 | `fab/v1.0/` ... `fab/v1.4/` | Previous revisions |
 | `docs/BOM.md` | Parts list with shop search links |
 | `fab/drc_report.txt`, `fab/erc_report.txt` | KiCad check reports |
+| `fab/3d/promini_cc1101_board.stl`, `fab/3d/promini_cc1101_assembled.stl` / `.step` | Bare board, and board with box envelopes for Pro Mini, radio and JST (`../pcb_models.py`) |
 | `gen_board.py`, `gen_sch.py` | Scripts that regenerate the board and schematic with KiCad's Python API |
 
 ## Wiring
