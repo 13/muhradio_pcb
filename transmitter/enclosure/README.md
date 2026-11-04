@@ -1,90 +1,73 @@
-# Stacked transmitter with internal temperature/humidity sensor
+# Compact transmitter housing (friction fit)
 
-Rounded **32 × 102 × 34.8 mm** housing with a vented front, separate internal
-sensor pocket, stacked 102050 battery/PCB and slide-on wall cradle.
-Fits the nominal 17.78 × 60 mm CC1101 and LoRa carrier outlines in this repo.
-It is narrower with a 17% smaller wall footprint than the original side-by-side
-concept, but thicker and greater in volume. That earlier version had no sensor bay.
+**24.8 × 69.6 × 26.6 mm** (≈46 cm³) for the 17.78 × 60 mm CC1101 or LoRa
+carrier stacked over a 102050 1000 mAh LiPo, with a small vented sensor
+pocket. No screws, latches or magnets: a cap lid presses over a rabbet on
+the base rim and is held by friction on six crush ribs.
 
-![Exploded CAD preview](exports/preview.png)
+![Preview](exports/preview.png)
 
-## Print files
+## Print
 
-Print one each: [base](exports/base.stl), [lid](exports/lid.stl),
-[battery deck](exports/battery_deck.stl), [sensor shelf](exports/sensor_shelf.stl),
-and [wall cradle](exports/wall_mount.stl). Editable [assembly STEP](exports/assembly.step)
-and individual STEP files are supplied. Cradle is 38 × 104 × 7.45 and adds
-2.75 behind housing. Corner radius 6; walls 2.4; floor/lid 1.8. All units mm.
+| File | Notes |
+|---|---|
+| [base.stl](exports/base.stl) | floor down |
+| [lid.stl](exports/lid.stl) | top face down |
+| [fit_coupon_base.stl](exports/fit_coupon_base.stl) + [fit_coupon_lid.stl](exports/fit_coupon_lid.stl) | print first: the top 5 mm of the base and a lid ring, to tune the fit |
 
-Starting settings: PETG, 0.2 layers, 0.4 nozzle, four perimeters, 20% infill.
-All STLs have their bed face at Z=0: base floor, lid outer face, deck/shelf
-underside, cradle back. No supports intended: wire notch bridges 4 mm and
-keeper rails overhang about 1.2 mm. The internal shelves are removable to avoid
-trapped supports. Deburr rails and check assembly before installing electronics.
+PETG or PLA, 0.2 mm layers, 0.4 mm nozzle, walls 1.6 mm (4 perimeters). No
+supports. STEP files: [base](exports/base.step), [lid](exports/lid.step),
+[assembly with content envelopes](exports/assembly.step).
 
-## Sensor best practices
+**Fit:** skirt-to-rabbet clearance `FIT_CLEAR` = 0.10 mm, ribs protrude
+`RIB_PROTRUDE` = 0.25 mm, so 0.15 mm interference. Press the coupon together:
+too loose → raise `RIB_PROTRUDE`; too tight → lower it. Regenerate.
 
-Install vertically: **sensor at bottom, antenna at top**. Electronics are above
-sensor, reducing exposure to their rising warm air. A full-height partition
-separates bays, with a 4 × 3 wire notch. A removable raised shelf makes the
-sensor pocket shallow. Four front slots and four on each side exchange room air
-near the sensing element, clear of the wall cradle. The cradle also has a
-cutout behind the bay. These measures reduce thermal coupling; they cannot
-eliminate electronics or wall bias.
+## Layout (bottom to top)
 
-Based on [Sensirion's design guide](https://sensirion.com/media/documents/FC5BED84/662B494D/Sensirion_Humidity_Temperature_Design_Guide.pdf):
-small dead volume, ambient openings, a separate sensor compartment and thermal
-separation from electronics. No accuracy or response time is claimed without
-physical comparison testing.
+| Z (mm) | Item | Assumed size |
+|---|---|---|
+| 0–1.2 | floor | |
+| 1.2–11.7 | 102050 cell, flat, FTDI end | 10 (+0.5 swell) × 20 × 52 max incl. PCM |
+| 11.7–12.7 | foam pad under the CC1101 module | 1.0 |
+| 12.7–18.0 | CC1101 / RFM95W on carrier underside | 5.3 (vendor worst case) |
+| 18.0–19.6 | carrier | 1.6 |
+| 19.6–24.9 | Pro Mini on headers | 5.3 (2.5 spacer + 0.8 PCB + 2 parts) |
+| 25.4–26.6 | lid | |
 
-Use a separate breakout on short, thin flexible wires, components facing front
-vents. Assumed maximum PCB is **20 × 18 × 1.6**, placed X=6, Y=7.8, Z=25.2,
-with components at most **4 mm above the PCB**. Use low-profile soldered wires
-rather than tall headers. Actual Si7021/GY-21 and BME280 breakout sizes vary;
-check the sensing element aligns near a slot. BMP280 does not measure humidity.
-Retain only the board edges on the tiny seats; keep port exposed and pocket
-clear of foam. Do not attach sensor to the main PCB or battery.
+These are the parameters at the top of `generate.py`. **Measure your module
+height and cell length** and update `MOD_H`, `CELL_T`, `CELL_L`, `TOP_H`;
+the box shrinks with them (e.g. a 3.5 mm module saves 1.8 mm height).
 
-Fit sensor shelf on its side ledges. If needed, close the small shelf perimeter
-gaps and wire notch with low-emission tape, away from the sensor port. Let
-printed parts and adhesives air out before installing the humidity sensor;
-avoid uncured sealants and solvent residue. Added filters require response testing.
+- 3.5 mm free strip on the right of the carrier carries the JST plug, the
+  battery lead and the sensor wires. Coil spare battery lead beyond the cell
+  under the module (Y≈60–68).
+- The lid's two hold-down pads press the carrier's antenna end; the foam pad
+  takes up tolerance. Nothing rests on the clipped Pro Mini pin tails.
+- Clip all Pro Mini header pins flush. There is no room for a permanent
+  FTDI header: program with the lid off using a pressed-in header or pogo
+  adapter, battery unplugged.
 
-Mount on an interior wall away from sunlight, radiators, vents, drafts and damp
-surfaces. Keep slots clear. Read sensor before radio transmission, use low duty
-cycle measurements, disable unnecessary breakout LEDs and leave sensor heaters
-off during ordinary ambient measurements. Heated gas sensors need separate
-thermal evaluation. This enclosure is for indoor use and is not water sealed.
+## Sensor pocket
 
-## Fit and assembly
+4.5 mm deep pocket at the Y=0 end, behind a 1 mm partition. Stand a
+breakout up to ~20 × 20 mm upright with the sensing element facing the five
+end-wall slots; two lid slots vent the top. Wires go through the slot at the
+top right of the partition and along the right-hand strip to J1. Sleep
+current is ~5 µA, so self-heating is negligible; avoid reading right after a
+transmission. Indoor use only, not sealed.
 
-102050 assumes a nominal **10 × 20 × 50** pouch, not a verified vendor drawing.
-Place at X=6, Y=32, Z=1.8. Space under deck is 23.2 wide and 11.2 high with
-extra length for wiring. Measure protected cell, wrapping and leads; never
-compress pouch. Retain with a small removable adhesive pad within clearance.
+## Antenna
 
-Drop battery deck onto ledges at Z=13. It separates solder from the pouch and
-supports PCB without resting on battery. Carrier underside Z=21, top Z=22.6:
-**6.8 below** to deck and **10.4 above** to lid, or 9 near its locating skirt.
-Check actual Pro Mini sockets, radio, solder tails, JST and cable bends. These
-are envelope limits, not measured assembly heights. Retain PCB with thin
-insulating removable tape at edge seats; carrier has no mounting holes.
-Unplug battery and lift out PCB/deck for servicing or programming.
+U-notch in the antenna end wall, from carrier height to the rim. Lay the
+86 mm wire in it before fitting the lid; the electronics lift out without
+unthreading it.
 
-Antenna exits upper slot X=6…25, Z=20…23; route insulated lead from radio pad if
-needed. Keep antenna outside and away from cell. Run sensor wires through
-partition notch without pinching at lid. Use four **M2 × 8 pan-head plastic
-tapping screws**, head diameter at most 4.2, in 1.7 pilots. Start by hand and
-do not overtighten.
+## Opening
 
-Cradle uses two 3 mm countersunk wall screws **50 mm apart**, with suitable
-wall anchors. Heads must be flush/recessed. Slide case downward from above
-until bottom stop. Leave at least 102 above for removal. Gravity retains case;
-this is not a locking mount for overhead or vibration use.
+Put a fingernail in the notch under the lid edge at the sensor end and lift.
 
-## Regenerate and validate
-
-Run from this folder:
+## Regenerate
 
 ```sh
 uv venv --python 3.12 .venv
@@ -93,8 +76,7 @@ uv pip install --python .venv/bin/python cadquery==2.8.0 trimesh==5.2.0
 .venv/bin/python validate.py
 ```
 
-Some feature coordinates follow current board layout and need inspection when
-changing dimensions. Validation checks watertight positive-volume STL meshes,
-assembled part intersections and nominal battery, carrier and sensor PCB fit.
-Results: [validation.json](exports/validation.json). Actual component envelopes,
-wiring, print fit, retention and sensor response still require physical testing.
+`validate.py` checks single valid solids, watertight meshes on the bed, zero
+collisions between base, lid and every content envelope, and that the crush
+ribs engage the lid ([validation.json](exports/validation.json)). Envelopes
+are assumptions, not measurements; check real parts before trusting the fit.
