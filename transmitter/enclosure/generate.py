@@ -12,8 +12,8 @@ import cadquery as cq
 OUT = Path(__file__).parent / 'exports'
 
 # --- Contents (measured / vendor worst case; change these first) ---------
-CELL_T, CELL_W, CELL_L = 10.5, 20.0, 52.0   # 102050: 10 nominal + swell, 52 max incl. PCM
-FOAM = 1.0                                   # pad between cell and CC1101 module
+CELL_T, CELL_W, CELL_L = 10.2, 20.0, 52.0   # 102050: 10 nominal + 0.2 swell, 52 max incl. PCM
+FOAM = 0.5                                   # pad between cell and CC1101 module
 MOD_H = 5.3                                  # CC1101 module below carrier (vendor max)
 PCB_W, PCB_L, PCB_T = 17.78, 60.0, 1.6       # carrier
 TOP_H = 5.3                                  # Pro Mini on headers + parts above carrier
@@ -22,11 +22,11 @@ ANT_X = PCB_W / 2 + 1.0                      # antenna hole across carrier
 SENSOR_POCKET = 4.5                          # standing sensor breakout, up to ~20 x 20
 
 # --- Shell ---------------------------------------------------------------
-WALL, FLOOR, LID_T = 1.6, 1.2, 1.2
+WALL, FLOOR, LID_T = 1.6, 1.0, 1.0
 R_OUT, R_IN = 3.0, 1.0
 SIDE_GAP = 3.5          # right of carrier: JST plug, battery and sensor wires
 PARTITION = 1.0
-TOP_CLEAR = 0.5
+TOP_CLEAR = 0.3
 
 # --- Friction fit --------------------------------------------------------
 RABBET_H = 3.0          # lid skirt overlap

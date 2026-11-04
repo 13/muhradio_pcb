@@ -1,6 +1,6 @@
 # Compact transmitter housing (friction fit)
 
-**24.8 × 69.6 × 26.6 mm** (≈46 cm³) for the 17.78 × 60 mm CC1101 or LoRa
+**24.8 × 69.6 × 25.2 mm** (≈44 cm³) for the 17.78 × 60 mm CC1101 or LoRa
 carrier stacked over a 102050 1000 mAh LiPo, with a small vented sensor
 pocket. No screws, latches or magnets: a cap lid presses over a rabbet on
 the base rim and is held by friction on six crush ribs.
@@ -27,13 +27,13 @@ too loose → raise `RIB_PROTRUDE`; too tight → lower it. Regenerate.
 
 | Z (mm) | Item | Assumed size |
 |---|---|---|
-| 0–1.2 | floor | |
-| 1.2–11.7 | 102050 cell, flat, FTDI end | 10 (+0.5 swell) × 20 × 52 max incl. PCM |
-| 11.7–12.7 | foam pad under the CC1101 module | 1.0 |
-| 12.7–18.0 | CC1101 / RFM95W on carrier underside | 5.3 (vendor worst case) |
-| 18.0–19.6 | carrier | 1.6 |
-| 19.6–24.9 | Pro Mini on headers | 5.3 (2.5 spacer + 0.8 PCB + 2 parts) |
-| 25.4–26.6 | lid | |
+| 0–1.0 | floor | |
+| 1.0–11.2 | 102050 cell, flat, FTDI end | 10 (+0.2 swell) × 20 × 52 max incl. PCM |
+| 11.2–11.7 | foam pad under the CC1101 module | 0.5 |
+| 11.7–17.0 | CC1101 / RFM95W on carrier underside | 5.3 (vendor worst case) |
+| 17.0–18.6 | carrier | 1.6 |
+| 18.6–23.9 | Pro Mini on headers | 5.3 (2.5 spacer + 0.8 PCB + 2 parts) |
+| 24.2–25.2 | lid (0.3 above Pro Mini) | |
 
 These are the parameters at the top of `generate.py`. **Measure your module
 height and cell length** and update `MOD_H`, `CELL_T`, `CELL_L`, `TOP_H`;
