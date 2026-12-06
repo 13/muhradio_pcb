@@ -1,6 +1,6 @@
 ** Drc report for promini_rfm95w.kicad_pcb **
-** Created on 2026-09-24T08:30:56 **
-** Report includes: Errors, Warnings, Exclusions **
+** Created on 2026-12-06T13:13:02 **
+** Report includes: Errors, Warnings **
 
 ** Found 0 DRC violations **
 

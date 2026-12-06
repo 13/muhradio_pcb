@@ -1,8 +1,8 @@
 # Pro Mini + RFM95W (LoRa) carrier: design note
 
-Date: 2026-09-15, v1.0; 2026-09-24, v1.1 (JP1 current link removed, as in the CC1101 carrier v1.5). Derived from the CC1101 carrier (`../../cc1101/docs/DESIGN.md`),
+Date: 2026-09-15, v1.0; 2026-09-24, v1.1 (JP1 current link removed, as in the CC1101 carrier v1.5); 2026-12-06, v1.2 (Q1 removed, as in the CC1101 carrier v1.6). Derived from the CC1101 carrier (`../../cc1101/docs/DESIGN.md`),
 which documents the Pro Mini geometry, the sensor header J1, the battery
-circuit (J2, Q1, C1), the D3 parts (R1, R2, C2) and the reasoning behind
+circuit (J2, C1), the D3 parts (R1, R2, C2) and the reasoning behind
 them. Only the radio differs here.
 
 ## Radio
@@ -28,7 +28,7 @@ right, where its castellation pad is a plated 1.0 mm hole for the wire antenna.
 | D10 | NSS | bottom layer lane above J1, gap 3/4, pad |
 | D9 | RESET | top layer lane above J1, gap 2/3, via, pad |
 | D2 | DIO0 | top layer: right channel, right board edge, far row via |
-| VCC | 3.3V | top layer from the Q1 source node down the left edge, far row via |
+| VCC | 3.3V | top layer from the battery node (J2 pin 1) down the left edge, far row via |
 
 The sensor-side D3 net now reaches J1 on the bottom layer (via at the end of
 the left channel) to free the top-layer lane for RESET.

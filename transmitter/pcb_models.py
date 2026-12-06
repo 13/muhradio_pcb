@@ -22,7 +22,7 @@ BOARD_L = 60.0
 # Heights (mm). Change after measuring real parts.
 HEADER_SPACER = 2.5      # plastic of the Pro Mini male headers
 PROMINI_PCB = 0.8
-PROMINI_PARTS = 2.0      # tallest part on the Pro Mini (reset button / caps)
+PROMINI_PARTS = 2.65     # tallest part on the Pro Mini; 2.5+0.8+2.65 + 1.6 + 1.65 = 9.2 measured
 PIN_TAIL = 1.0           # clipped header pins below the carrier
 JST_H = 4.8              # JST PH S2B-PH-SM4-TB receptacle
 PLUG_OUT = 3.0           # PHR-2 plug sticking out past the receptacle (+X)
@@ -30,7 +30,7 @@ PLUG_OUT = 3.0           # PHR-2 plug sticking out past the receptacle (+X)
 BOARDS = {
     'cc1101': dict(pcb='cc1101/promini_cc1101.kicad_pcb',
                    module=dict(cx=17.78 / 2, cy=39.0 + 9.65, w=17.0, l=19.3,
-                               pcb=1.0, h=5.3),      # vendor 19.3 x 17 x 5.3
+                               pcb=0.8, h=1.65),     # 19.3 x 17, 1.65 thick (measured)
                    c1=(3.5, 41.0)),
     'lora': dict(pcb='lora/promini_rfm95w.kicad_pcb',
                  module=dict(cx=17.78 / 2 - 0.4, cy=39.0 + 8.0, w=16.0, l=16.0,
@@ -81,7 +81,6 @@ def parts(cfg, top):
     p['jst_plug'] = box(12.8 + 4.4, 48.5 - 2.9, top + 0.3, 12.8 + 4.4 + PLUG_OUT,
                         48.5 + 2.9, top + JST_H - 0.3)
     # Small SMD parts on top.
-    p['q1'] = cbox(5.95, 44.5, 2.9, 2.4, top, top + 1.1)
     p['c1'] = cbox(*cfg['c1'], 2.0, 1.25, top, top + 1.25)
     p['c2'] = cbox(6.0, 28.0, 2.0, 1.25, top, top + 1.25)
     p['r1'] = cbox(5.6, 30.3, 2.0, 1.25, top, top + 0.6)

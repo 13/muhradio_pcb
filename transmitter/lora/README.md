@@ -1,6 +1,6 @@
 # Arduino Pro Mini + RFM95W (LoRa 868 MHz) carrier PCB
 
-A 17.78 x 60 mm two-layer carrier (v1.1, LoRa) that hard-wires an Arduino Pro Mini to the
+A 17.78 x 60 mm two-layer carrier (v1.2, LoRa) that hard-wires an Arduino Pro Mini to the
 HopeRF RFM95W LoRa module (16 x 16 mm, 16 castellations) for the muhradio
 LoRa transmitter nodes. Same board size, sensor header and battery circuit as
 the CC1101 carrier in `../cc1101/`; only the radio and its wiring differ.
@@ -18,7 +18,7 @@ assembly notes.
 | `promini_rfm95w.kicad_sym`, `promini_rfm95w.pretty/` | Project symbol and footprint libraries |
 | `fab/gerbers/` | Gerber + Excellon drill files for ordering |
 | `fab/*.png`, `fab/*.svg`, `fab/*.pdf` | Previews and the schematic PDF |
-| `fab/v1.0/` | Previous revision (with the JP1 link) |
+| `fab/v1.0/`, `fab/v1.1/` | Previous revisions (v1.0 with the JP1 link, v1.1 with Q1) |
 | `docs/BOM.md` | Parts list (differences from the CC1101 board) |
 | `fab/drc_report.txt`, `fab/erc_report.txt` | KiCad check reports |
 | `fab/3d/promini_rfm95w_board.stl`, `fab/3d/promini_rfm95w_assembled.stl` / `.step` | Bare board, and board with box envelopes for Pro Mini, radio and JST (`../pcb_models.py`) |
@@ -57,8 +57,11 @@ and solder once.
 
 ## Battery power
 
-2 x AA or one LiFePO4 cell straight on VCC through J2 (JST PH) and Q1 (reverse-
-polarity P-FET).
+2 x AA or one LiFePO4 cell straight on VCC through J2 (JST PH). There is no
+reverse-polarity protection: check the battery plug's polarity against the +
+mark on J2 with a meter before plugging in. Many 102050 cells ship with the
+JST plug wired the other way round, and a swapped cell destroys the Pro Mini
+and the radio.
 Remove the Pro Mini's power LED and regulator. Unplug the battery and use a
 3.3 V FTDI adapter when programming. R2 (330 R) sits in series with D3;
 C2 (100 nF, DNP) is a debounce cap for reed/button nodes only.

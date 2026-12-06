@@ -46,7 +46,6 @@ mod_pins += [(str(i + 9), n, "R", i + 2) for i, n in enumerate(["GND", "ANT", "G
 c_pins = [("1", "", "L", 0), ("2", "", "R", 0)]
 j_pins = [(str(i + 1), n, "L", i) for i, n in enumerate(["RAW", "VCC", "D3", "SCL", "SDA", "GND"])]
 j2_pins = [("1", "BAT+", "L", 0), ("2", "BAT-", "L", 1)]
-q_pins = [("1", "G", "L", 0), ("3", "D", "R", 0), ("2", "S", "R", 1)]
 
 SYMBOLS = {
     "Arduino_Pro_Mini": dict(prefix="A", fp="promini_cc1101:Arduino_Pro_Mini", hw=15.24, hh=25.4, pins=pm_pins,
@@ -57,7 +56,6 @@ SYMBOLS = {
     "R": dict(prefix="R", fp="promini_cc1101:R_0805", hw=1.016, hh=2.54, pins=c_pins, desc="Resistor"),
     "Conn_01x06": dict(prefix="J", fp="promini_cc1101:PinHeader_1x06_P2.54mm", hw=2.54, hh=8.89, pins=j_pins, desc="Sensor header"),
     "Conn_01x02": dict(prefix="J", fp="promini_cc1101:JST_PH_S2B-PH-SM4-TB_SMD", hw=2.54, hh=3.81, pins=j2_pins, desc="Battery connector"),
-    "Q_PMOS": dict(prefix="Q", fp="promini_cc1101:SOT-23", hw=3.81, hh=3.81, pins=q_pins, desc="P-channel MOSFET, reverse-polarity guard"),
 }
 
 PIN_LEN = 2.54
@@ -142,14 +140,13 @@ INSTANCES = [
     ("R2", "R", "330R", 106.68, 111.76),
     ("C2", "C", "100nF (DNP)", 106.68, 134.62),
     ("J2", "Conn_01x02", "JST PH battery", 40.64, 119.38),
-    ("Q1", "Q_PMOS", "AO3401A", 63.5, 119.38),
 ]
 
 # Net assignment by (ref, pin number); everything else gets a no-connect.
 NETS = {
     ("A1", "4"): "GND", ("A1", "5"): "GDO0", ("A1", "6"): "D3", ("A1", "13"): "RAW",
     ("R2", "2"): "D3", ("R2", "1"): "D3_S", ("C2", "1"): "D3_S", ("C2", "2"): "GND",
-    ("J2", "1"): "BAT+", ("J2", "2"): "GND", ("Q1", "1"): "GND", ("Q1", "3"): "BAT+", ("Q1", "2"): "VCC",
+    ("J2", "1"): "VCC", ("J2", "2"): "GND",
     ("A1", "14"): "GND", ("A1", "16"): "VCC", ("A1", "31"): "SDA", ("A1", "32"): "SCL",
     ("A1", "21"): "SCK", ("A1", "22"): "MISO", ("A1", "23"): "MOSI", ("A1", "24"): "CSN",
     ("U1", "1"): "VCC", ("U1", "2"): "GND", ("U1", "3"): "MOSI", ("U1", "4"): "SCK", ("U1", "5"): "MISO",
@@ -196,7 +193,7 @@ for ref, name, value, X, Y in INSTANCES:
 notes = [
     "Carrier board: Arduino Pro Mini on top, CC1101 11-pin module on the bottom.",
     "Use a 3.3 V / 8 MHz Pro Mini: the CC1101 is not 5 V tolerant.",
-    "Power: 1S LiPo / 18650 (or 2xAA) straight on VCC via J2 -> Q1 (reverse-polarity P-FET). Measure sleep current in the battery lead at J2.",
+    "Power: 1S LiPo / 18650 (or 2xAA) straight on VCC via J2. No reverse-polarity protection: check the plug polarity before connecting. Measure sleep current in the battery lead at J2.",
     "No regulator by user choice: a full Li-ion cell is 4.2 V, above the CC1101 3.6 V rating. Use protected cells (nothing here stops deep discharge).",
     "Remove the Pro Mini power LED and regulator; unplug the battery while programming (FTDI adapter set to 3.3 V).",
     "C1 22uF bulk for TX bursts. R1 4.7k = DS18B20 pull-up (DS18B20 nodes only). R2 330R series protection on D3.",

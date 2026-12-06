@@ -1,6 +1,6 @@
 # Pro Mini + CC1101 (11-pin, 868 MHz) carrier board — design note
 
-Date: 2026-09-14, revised 2026-09-15 (v1.1 sensor header, v1.2/v1.3 battery power, v1.4 antenna hole), 2026-09-24 (v1.5 JP1 removed)
+Date: 2026-09-14, revised 2026-09-15 (v1.1 sensor header, v1.2/v1.3 battery power, v1.4 antenna hole), 2026-09-24 (v1.5 JP1 removed), 2026-12-06 (v1.6 Q1 removed)
 
 ## Goal
 
@@ -109,7 +109,7 @@ Power path, all top side over the module area:
 | Part | Function |
 |------|----------|
 | J2 (JST PH 2-pin, side-entry SMD) | battery in (+ upper pad, - lower pad), cable exits over the right edge; the pads are big enough for bare wires |
-| Q1 (AO3401A / DMG2305UX, SOT-23) | reverse-polarity guard on the high side; zero quiescent current, a few mV drop |
+| ~~Q1~~ | v1.2-v1.5 had an AO3401A P-FET as a reverse-polarity guard; removed in v1.6, see below. J2 pin 1 now feeds VCC directly |
 | ~~JP1~~ | v1.2-v1.4 had a cuttable solder link in series with VCC for current measurement; removed in v1.5, see below |
 | C1 22 uF 0805 | bulk for the 34 mA TX bursts; alkaline cells have real internal resistance |
 
@@ -177,6 +177,18 @@ in SPWD 0.2 uA), interrupt nodes below 0.5 uA, both under the self-discharge
 of any battery this board takes. The remaining consumer is firmware: the
 BME680 gas heater (320 C for 150 ms per reading, about 2 mAs). No further
 hardware changes are planned for battery life.
+
+## v1.6: Q1 removed
+
+A built board drew 6.91 mA in sleep. With R1, R2, C1, C2 and Q1 removed it
+fell to 14.9 uA, and Q1 alone was the culprit (a defective or wrong part in
+its position; see the README troubleshooting notes). The guard is not worth a
+part that can silently drain the cell, so J2 pin 1 now runs straight to the
+VCC node and on to C1. The VCC track follows the old drain/source path; the
+board, J2, C1 and every other part stay where they were.
+
+There is now no reverse-polarity protection. Check the JST plug polarity
+against the + mark on J2 before plugging a cell in.
 
 ## Assembly
 

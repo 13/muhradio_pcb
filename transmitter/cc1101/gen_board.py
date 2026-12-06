@@ -341,27 +341,10 @@ c2.Reference().SetPosition(mm(C2_POS[0] + 2.7, C2_POS[1]))
 r2.Reference().SetPosition(mm(R2_POS[0] + 1.8, R2_POS[1]))
 r2.Reference().SetTextAngleDegrees(0)
 
-# Battery input: J2 (JST PH side-entry SMD), Q1 reverse-polarity P-FET.
+# Battery input: J2 (JST PH side-entry SMD). No reverse-polarity guard.
 # (v1.5: the JP1 current-measurement link is gone; measure at the battery cable.)
-def sot23(ref, value, nets, pos, rot=0):
-    fp = new_fp(ref, value, "promini_cc1101", "SOT-23", smd=True)
-    for num, (x, y) in zip(("1", "2", "3"), ((-0.95, 1.0), (0.95, 1.0), (0.0, -1.0))):
-        smd_pad(fp, num, x, y, 0.9, 1.0, nets[num])
-    fp_rect(fp, -0.7, -0.75, 0.7, 0.75, pcbnew.F_Fab, 0.1)
-    fp_rect(fp, -1.7, -1.75, 1.7, 1.75, pcbnew.F_CrtYd, 0.05)
-    fp_line(fp, -0.7, -0.4, 0.7, -0.4, pcbnew.F_SilkS)
-    fp.Reference().SetPosition(mm(0, -2.4))
-    fp.Reference().SetTextSize(VECTOR2I(FromMM(0.8), FromMM(0.8)))
-    fp.Reference().SetTextThickness(FromMM(0.1))
-    fp.Value().SetVisible(False)
-    fp.Value().SetLayer(pcbnew.F_Fab)
-    fp.SetPosition(mm(*pos))
-    fp.SetOrientationDegrees(rot)
-    return fp
-
-
-Q1_POS = (5.95, 44.5)
-q1 = sot23("Q1", "AO3401A", {"1": "GND", "2": "VCC", "3": "BAT+"}, Q1_POS, rot=180)
+# Battery node: J2.1 runs straight to VCC (Q1 removed in v1.6).
+VCC_NODE = (5.95, 44.5)
 
 J2_POS = (12.8, 48.5)     # cable exits over the right-hand board edge
 # Land pattern per JST ePH drawing (as in KiCad's JST_PH_S2B-PH-SM4-TB footprint):
@@ -369,7 +352,7 @@ J2_POS = (12.8, 48.5)     # cable exits over the right-hand board edge
 # pitch axis and 5.75 mm from the contact pad centres along the depth axis.
 # Local frame: x = depth axis (cable exits +x), y = pitch axis.
 j2 = new_fp("J2", "JST PH battery", "promini_cc1101", "JST_PH_S2B-PH-SM4-TB_SMD", smd=True)
-smd_pad(j2, "1", -2.85, -1.0, 3.5, 1.0, "BAT+")
+smd_pad(j2, "1", -2.85, -1.0, 3.5, 1.0, "VCC")
 smd_pad(j2, "2", -2.85, 1.0, 3.5, 1.0, "GND")
 smd_pad(j2, "MP", 2.9, -3.35, 3.4, 1.5, None)
 smd_pad(j2, "MP", 2.9, 3.35, 3.4, 1.5, None)
@@ -528,9 +511,11 @@ track("SCL", F, [A5_POS, (10.16, 14.0), (10.16, 33.6), HDR["SCL"]])
 track("SDA", F, [A4_POS, (12.9, 16.0), (12.9, 33.6), HDR["SDA"]])
 # C1: pad1 -> J1 VCC pin (top side), pad2 -> GND via
 track("VCC", F, [(C1_POS[0] - 0.95, C1_POS[1]), (2.55, 37.3), (4.2, 36.3), HDR["VCC"]], TRACK_PWR)
-# Battery: J2.1 -> Q1 drain; Q1 source -> C1 / VCC
-track("BAT+", F, [(J2_POS[0] - 2.75, J2_POS[1] - 1.0), (Q1_POS[0], Q1_POS[1] + 1.0)], 0.5)
-track("VCC", F, [(Q1_POS[0] - 0.95, Q1_POS[1] - 1.0), (C1_POS[0] - 0.95 + 1.5, C1_POS[1] + 2.5), (C1_POS[0] - 0.95, C1_POS[1] + 1.0), (C1_POS[0] - 0.95, C1_POS[1])], 0.5)
+# Battery: J2.1 -> C1 / VCC (former Q1 drain/source points kept as waypoints)
+VCC_SRC = (VCC_NODE[0] - 0.95, VCC_NODE[1] - 1.0)
+track("VCC", F, [(J2_POS[0] - 2.75, J2_POS[1] - 1.0), (VCC_NODE[0], VCC_NODE[1] + 1.0),
+                 (VCC_SRC[0], VCC_NODE[1] + 0.05), VCC_SRC], 0.5)
+track("VCC", F, [VCC_SRC, (C1_POS[0] - 0.95 + 1.5, C1_POS[1] + 2.5), (C1_POS[0] - 0.95, C1_POS[1] + 1.0), (C1_POS[0] - 0.95, C1_POS[1])], 0.5)
 C1_GND_VIA = (C1_POS[0] + 2.1, C1_POS[1])
 track("GND", F, [(C1_POS[0] + 0.95, C1_POS[1]), C1_GND_VIA], TRACK_PWR)
 via("GND", *C1_GND_VIA)
@@ -596,7 +581,7 @@ def text(s, x, y, layer, size=1.0, rot=0, mirrored=False, bold=False):
 
 
 text("BAT LiPo/18650", 12.3, 40.6, pcbnew.F_SilkS, 0.8)
-text("ProMini+CC1101 v1.5", BOARD_W / 2, 54.3, pcbnew.F_SilkS, 0.8, bold=True)
+text("ProMini+CC1101 v1.6", BOARD_W / 2, 54.3, pcbnew.F_SilkS, 0.8, bold=True)
 text("3V3 ONLY / FTDI @3V3", BOARD_W / 2, 55.6, pcbnew.F_SilkS, 0.8)
 text("CC1101 on back side", BOARD_W / 2, 56.9, pcbnew.F_SilkS, 0.8)
 text("ANT >", 5.6, 58.6, pcbnew.F_SilkS, 0.8)
