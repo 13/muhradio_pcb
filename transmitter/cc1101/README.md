@@ -69,6 +69,35 @@ sleep current there; short the meter with a jumper or clip while the node
 wakes and transmits, because a meter's uA range drops volts at 34 mA and
 would brown the node out.
 
+Measured deep-sleep current on a built board (102050 LiPo, Pro Mini without
+regulator and LEDs):
+
+| Fitted | Sleep current |
+|--------|---------------|
+| Pro Mini + CC1101 only | 5.6 uA |
+| Pro Mini + CC1101 + Si7021 breakout | 14.9 uA |
+
+The Si7021 breakout therefore accounts for about 9 uA. R1, R2, C1, C2 and a
+good Q1 add well under 1 uA together.
+
+### Troubleshooting: mA in sleep -> check Q1
+
+A built board drew **6.91 mA** in sleep, while the same Pro Mini, CC1101 and
+Si7021 wired by hand drew 9 uA. VCC to GND read about 2 kOhm with the battery
+unplugged. Removing R1, R2, C1, C2 and Q1 brought it down to 14.9 uA;
+**Q1 was the culprit** (a defective or wrong part in the Q1 position).
+
+- Check Q1's marking before soldering: AO3401A (P-channel) is marked `A1` /
+  `A19T`. An AO3400 (N-channel, `A0` / `A09T`) looks identical and must not
+  be used.
+- Fit Q1 last and measure the sleep current right after; it must not move
+  by more than a fraction of a uA.
+- Running without Q1: bridge Q1 pad 3 (BAT+, the single pad) to pad 2 (VCC)
+  with a wire, or feed the battery into J1 pin 2 (VCC) / pin 6 (GND). Never
+  bridge to pad 1 (GND). This removes the reverse-polarity protection, so
+  check the battery plug's polarity with a meter first: many 102050 cells
+  ship with the JST plug wired the other way round.
+
 Use a **3.3 V / 8 MHz** Pro Mini. The CC1101 is rated 1.8-3.6 V and is not
 5 V tolerant.
 
